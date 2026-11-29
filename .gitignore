@@ -1,0 +1,28 @@
+# Maven 构建产物（可重新生成：mvn clean package）
+target/
+
+# 编译生成的 class 文件
+*.class
+
+# IDE 配置
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+*~
+
+# 备份文件
+*.bak.*

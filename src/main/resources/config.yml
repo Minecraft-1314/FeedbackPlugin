@@ -1,0 +1,75 @@
+# ============================================================
+# 反馈插件 - 主配置文件（全中文）
+# 所有配置项均可通过管理 GUI 编辑：/feedbackadmin gui
+# 修改后可使用 /feedbackadmin reload 热重载
+# ============================================================
+
+# 插件消息前缀
+prefix: "§8[§b反馈§8] §r"
+
+# 是否启用调试日志（控制台输出详细反馈记录）
+debug: false
+
+# 反馈频率限制：同一玩家两次反馈之间的最小间隔（秒），0 表示不限制
+cooldown-seconds: 15
+
+# 玩家反馈内容最大长度（字符数），超出将被截断
+max-content-length: 500
+
+# 是否允许玩家使用书本文字输入自由反馈
+allow-custom-input: true
+
+# 新反馈提交后是否广播提示给在线管理员
+notify-admin-on-submit: true
+
+# 新反馈提交后是否给提交者发送确认消息
+notify-player-on-submit: true
+
+# 反馈数据最大保留条数（超过后自动删除最早的反馈），0 表示不限制
+max-feedbacks: 1000
+
+# 预设反馈项：玩家在反馈菜单中可直接选择的分类
+# 每一项包含：name（显示名称）、description（说明）、material（图标材质）、enabled（是否启用）
+preset-categories:
+  - name: "玩法建议"
+    description: "对服务器玩法、活动、机制提出建议"
+    material: "BOOK"
+    enabled: true
+  - name: "BUG 反馈"
+    description: "报告游戏中遇到的错误与异常"
+    material: "REDSTONE_BLOCK"
+    enabled: true
+  - name: "玩家举报"
+    description: "举报违规玩家或不当行为"
+    material: "IRON_SWORD"
+    enabled: true
+  - name: "其他问题"
+    description: "其他想对管理员说的内容"
+    material: "PAPER"
+    enabled: true
+
+# GUI 标题文字
+gui-titles:
+  player-menu: "§b§l玩家反馈菜单"
+  category-menu: "§6§l选择反馈类型"
+  custom-input: "§e§l书本文字输入"
+  admin-list: "§c§l反馈管理后台"
+  admin-detail: "§9§l反馈详情"
+  admin-config: "§a§l插件配置中心"
+  admin-stats: "§d§l反馈统计"
+
+# GUI 按钮文字
+gui-buttons:
+  submit: "§a§l提交预设反馈"
+  custom: "§e§l自由输入反馈"
+  my-feedback: "§b§l我的反馈记录"
+  close: "§c§l关闭"
+  back: "§7§l返回"
+  next-page: "§a§l下一页"
+  previous-page: "§a§l上一页"
+  delete: "§c§l删除此反馈"
+  mark-read: "§a§l标记为已读"
+  config: "§6§l配置中心"
+  list: "§b§l反馈列表"
+  stats: "§d§l反馈统计"
+  reload: "§e§l重载配置"

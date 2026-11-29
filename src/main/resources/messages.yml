@@ -1,0 +1,50 @@
+# ============================================================
+# 反馈插件 - 消息配置文件（全中文）
+# 支持颜色代码 §，支持占位符：
+#   {prefix} - 消息前缀
+#   {player} - 玩家名称
+#   {category} - 反馈分类
+#   {content} - 反馈内容
+#   {id} - 反馈编号
+#   {time} - 反馈时间
+#   {seconds} - 剩余冷却秒数
+# ============================================================
+
+messages:
+  no-permission: "{prefix}§c你没有权限使用此命令。"
+  player-only: "{prefix}§c此命令只能由玩家在游戏内执行。"
+  help-header: "{prefix}§b§l反馈插件帮助 §7- 输入命令查看详细用法"
+  help-player:
+    - "{prefix}§e/feedback §7- 打开反馈菜单"
+    - "{prefix}§e/feedback help §7- 查看帮助"
+    - "{prefix}§e/feedback view §7- 查看自己的反馈记录"
+    - "{prefix}§e/feedback about §7- 关于插件"
+  help-admin:
+    - "{prefix}§e/feedbackadmin gui §7- 打开管理 GUI"
+    - "{prefix}§e/feedbackadmin list §7- 查看所有反馈（聊天栏）"
+    - "{prefix}§e/feedbackadmin stats §7- 查看反馈统计"
+    - "{prefix}§e/feedbackadmin reload §7- 重载插件配置"
+    - "{prefix}§e/feedbackadmin clear §7- 清空所有反馈数据"
+    - "{prefix}§e/feedbackadmin help §7- 查看帮助"
+  feedback-sent: "{prefix}§a反馈已提交！编号 §e#{id}§a，感谢你的支持！"
+  feedback-saved: "{prefix}§a反馈已保存。"
+  feedback-too-long: "{prefix}§c反馈内容过长（最大 {max} 字符），请精简后重试。"
+  feedback-empty: "{prefix}§c反馈内容不能为空。"
+  cooldown: "{prefix}§c请等待 {seconds} 秒后再提交反馈。"
+  admin-notify: "{prefix}§b玩家 §e{player} §b提交了反馈 §e#{id} §b（§e{category}§b）：§f{content}"
+  config-reloaded: "{prefix}§a配置已重载。"
+  config-saved: "{prefix}§a配置已保存。"
+  data-cleared: "{prefix}§a所有反馈数据已清空。"
+  feedback-deleted: "{prefix}§a反馈 §e#{id} §a已删除。"
+  feedback-marked-read: "{prefix}§a反馈 §e#{id} §a已标记为已读。"
+  no-feedback: "{prefix}§7暂无反馈记录。"
+  no-feedback-for-player: "{prefix}§7你还没有提交过反馈。"
+  invalid-id: "{prefix}§c无效的反馈编号。"
+  unknown-command: "{prefix}§c未知子命令，输入 §e/feedback help §c查看帮助。"
+  book-submitted: "{prefix}§a书本反馈已提交！编号 §e#{id}"
+  book-cancelled: "{prefix}§7已取消反馈。"
+  about:
+    - "{prefix}§b§l反馈插件 v1.0.0"
+    - "{prefix}§7专为 §aFolia 26.3 §7打造，支持 Paper 26.3+"
+    - "{prefix}§7作者：FeedbackPlugin"
+    - "{prefix}§7输入 §e/feedbackadmin help §7查看管理命令"
