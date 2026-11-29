@@ -60,7 +60,7 @@
                             <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                         </manifest>
                         <manifestEntries>
-                            <Built-By>FeedbackPlugin</Built-By>
+                            <Built-By>Minecraft-1314</Built-By>
                         </manifestEntries>
                     </archive>
                 </configuration>

@@ -46,5 +46,5 @@ messages:
   about:
     - "{prefix}§b§l反馈插件 v1.0.0"
     - "{prefix}§7专为 §aFolia 26.3 §7打造，支持 Paper 26.3+"
-    - "{prefix}§7作者：FeedbackPlugin"
+    - "{prefix}§7作者：Minecraft-1314"
     - "{prefix}§7输入 §e/feedbackadmin help §7查看管理命令"

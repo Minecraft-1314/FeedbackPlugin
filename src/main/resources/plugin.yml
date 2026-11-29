@@ -5,7 +5,7 @@ api-version: '1.21'
 folia-supported: true
 prefix: 反馈插件
 description: 全中文玩家反馈系统，支持预设反馈项、书本文字输入、管理端 GUI 查阅与全部配置可视化编辑，专为 Folia 26.3 打造。
-author: FeedbackPlugin
+author: Minecraft-1314
 load: POSTWORLD
 
 commands:
