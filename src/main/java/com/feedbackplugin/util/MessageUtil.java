@@ -60,7 +60,10 @@ public final class MessageUtil {
                 String key = pairs[i];
                 String value = pairs[i + 1];
                 if (key != null && value != null) {
-                    result = result.replace("{" + key + "}", value);
+                    // 调用方可能传 "id" 或 "{id}" 两种形式，统一成不带花括号的 key，
+                    // 再只包一层花括号去替换，避免 "{{id}}" 这种永远不会命中的查找。
+                    String normalized = key.replace("{", "").replace("}", "");
+                    result = result.replace("{" + normalized + "}", value);
                 }
             }
         }
