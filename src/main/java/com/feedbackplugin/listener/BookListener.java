@@ -19,9 +19,9 @@ import java.util.List;
  * 识别机制：本插件发放的书本在 PersistentDataContainer 中写入了持有人 UUID 与分类，
  * 签封时据此判断书本归属，避免玩家签封其他书本时误提交反馈；全局 pendingCategory
  * 仅作为分类的兜底来源与状态清理手段。
- * 签封书本时（isSigning）读取全部书页作为反馈内容；签封动作本身由 Bukkit 消耗可写书，
- * 因此这里不再手动删除物品，避免误删玩家物品。
- * 校验失败时取消签封事件，避免书本被白白消耗却未提交反馈。
+ * 签封书本时（isSigning）读取全部书页作为反馈内容，随后取消签封事件、自行提交数据，
+ * 并按 PDC 标记从玩家背包中移除该反馈书本——否则签封生成的成书会残留在背包中。
+ * 校验失败时同样取消签封事件，但保留书本以便玩家修改后重新提交。
  */
 public final class BookListener implements Listener {
 
@@ -92,6 +92,14 @@ public final class BookListener implements Listener {
                     "{seconds}", String.valueOf(remaining)));
             return;
         }
+
+        // 数据已自行提交：取消 Bukkit 的签封（否则会额外生成一本成书残留在背包），
+        // 并按 PDC 标记移除本插件发放的反馈书本
+        event.setCancelled(true);
+
+        // 在玩家所属区域线程中移除反馈书本，使其在客户端下一次背包同步时消失
+        plugin.getServer().getGlobalRegionScheduler().execute(plugin, () ->
+                plugin.getGuiManager().removeFeedbackBooks(player));
 
         // 清理可能残留的全局标记
         plugin.getGuiManager().consumePendingCategory(player.getUniqueId());

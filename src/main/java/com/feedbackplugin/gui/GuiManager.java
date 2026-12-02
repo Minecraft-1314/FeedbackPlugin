@@ -114,6 +114,54 @@ public final class GuiManager {
         editingConfig.remove(uuid);
     }
 
+    /**
+     * 从玩家背包移除本插件发放的反馈书本。
+     * 通过 PersistentDataContainer 中的持有人 UUID 识别，避免误删玩家自己的书。
+     * 返回是否至少移除了一本。
+     */
+    public boolean removeFeedbackBooks(Player player) {
+        boolean removed = false;
+        org.bukkit.inventory.PlayerInventory inv = player.getInventory();
+        String uuid = player.getUniqueId().toString();
+        // 先处理主手、副手与盔甲槽（它们不在 getStorageContents 的下标范围内）
+        if (isFeedbackBook(inv.getItemInMainHand(), uuid)) {
+            inv.setItemInMainHand(null);
+            removed = true;
+        }
+        if (isFeedbackBook(inv.getItemInOffHand(), uuid)) {
+            inv.setItemInOffHand(null);
+            removed = true;
+        }
+        ItemStack[] armor = inv.getArmorContents();
+        for (int i = 0; i < armor.length; i++) {
+            if (isFeedbackBook(armor[i], uuid)) {
+                armor[i] = null;
+                removed = true;
+            }
+        }
+        inv.setArmorContents(armor);
+        // 再处理背包主储物区（含快捷栏）
+        ItemStack[] contents = inv.getStorageContents();
+        for (int i = 0; i < contents.length; i++) {
+            if (isFeedbackBook(contents[i], uuid)) {
+                contents[i] = null;
+                removed = true;
+            }
+        }
+        inv.setStorageContents(contents);
+        return removed;
+    }
+
+    /** 判断某个物品是否为本插件发放给指定玩家的反馈书本。 */
+    private boolean isFeedbackBook(ItemStack stack, String ownerUuid) {
+        if (stack == null) return false;
+        Material type = stack.getType();
+        if (type != Material.WRITABLE_BOOK && type != Material.WRITTEN_BOOK) return false;
+        ItemMeta meta = stack.getItemMeta();
+        if (!(meta instanceof BookMeta)) return false;
+        return ownerUuid.equals(meta.getPersistentDataContainer().get(BOOK_KEY, STRING_TYPE));
+    }
+
     // ==================== 玩家菜单 ====================
 
     /** 打开玩家反馈主菜单 */
